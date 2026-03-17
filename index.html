@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ApexFuel — Powering Nigeria Forward</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --g:#1c7c35;--g2:#14602a;--g3:#0d4020;--g-light:#2db54a;--g-pale:#e8f5ec;
+  --y:#f0b429;--y2:#d49510;--y-pale:#fdf3dc;
+  --bk:#0a0a0a;--bk2:#111;--bk3:#181818;--bk4:#222;
+  --white:#fafaf8;--off:#f4f3ef;--muted:#6b6b5e;--subtle:#9b9b8e;
+  --font-d:'Syne',sans-serif;--font-b:'Instrument Sans',sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--bk);font-family:var(--font-b);overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--off);}
+::-webkit-scrollbar-thumb{background:var(--g);border-radius:4px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:72px;
+  background:rgba(10,10,10,0.97);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  backdrop-filter:blur(12px);
+  transition:all .3s var(--ease);
+}
+nav.scrolled{height:60px;background:rgba(10,10,10,0.99);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-mark{
+  width:36px;height:36px;border-radius:6px;
+  background:var(--g);display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-d);font-size:18px;font-weight:800;color:#fff;letter-spacing:-1px;
+}
+.nav-logo-text{font-family:var(--font-d);font-size:20px;font-weight:700;color:#fff;letter-spacing:.5px;}
+.nav-logo-text span{color:var(--y);}
+.nav-center{display:flex;gap:6px;}
+.nav-center a{
+  color:rgba(255,255,255,0.6);text-decoration:none;font-size:13.5px;font-weight:500;
+  padding:7px 16px;border-radius:6px;transition:all .2s;letter-spacing:.2px;
+}
+.nav-center a:hover{color:#fff;background:rgba(255,255,255,0.07);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-tel{color:var(--y);font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.3px;}
+.nav-cta{
+  background:var(--g);color:#fff;font-size:13px;font-weight:600;
+  padding:9px 22px;border-radius:6px;border:none;cursor:pointer;
+  font-family:var(--font-b);letter-spacing:.3px;transition:background .2s;
+}
+.nav-cta:hover{background:var(--g-light);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  background:var(--bk);position:relative;overflow:hidden;padding-top:72px;
+}
+.hero-bg-geo{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 80% at 75% 50%, rgba(28,124,53,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 90% 20%, rgba(240,180,41,0.07) 0%, transparent 50%);
+}
+.hero-lines{position:absolute;inset:0;overflow:hidden;opacity:0.04;}
+.hero-lines svg{position:absolute;right:-100px;top:50%;transform:translateY(-50%);}
+.hero-content{position:relative;z-index:2;padding:80px 48px;max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.hero-left{}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(28,124,53,0.15);border:1px solid rgba(28,124,53,0.3);
+  color:var(--g-light);font-size:11.5px;font-weight:600;letter-spacing:1.5px;
+  padding:6px 14px;border-radius:100px;margin-bottom:28px;text-transform:uppercase;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--g-light);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
+.hero h1{
+  font-family:var(--font-d);font-size:72px;font-weight:800;line-height:.95;
+  color:#fff;letter-spacing:-1px;margin-bottom:24px;
+}
+.hero h1 .line2{color:var(--y);}
+.hero h1 .line3{
+  -webkit-text-stroke:1px rgba(255,255,255,0.25);color:transparent;
+  font-size:64px;
+}
+.hero-desc{font-size:16px;color:rgba(255,255,255,0.5);line-height:1.8;max-width:400px;margin-bottom:36px;font-weight:400;}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+.btn-hero-primary{
+  background:var(--g);color:#fff;font-size:14px;font-weight:600;
+  padding:14px 30px;border-radius:8px;border:none;cursor:pointer;
+  font-family:var(--font-b);letter-spacing:.3px;
+  display:flex;align-items:center;gap:8px;transition:all .2s;
+}
+.btn-hero-primary:hover{background:var(--g-light);transform:translateY(-1px);}
+.btn-hero-primary svg{transition:transform .2s;}
+.btn-hero-primary:hover svg{transform:translateX(3px);}
+.btn-hero-ghost{
+  color:rgba(255,255,255,0.7);font-size:14px;font-weight:500;
+  padding:14px 24px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);
+  cursor:pointer;background:transparent;font-family:var(--font-b);
+  display:flex;align-items:center;gap:8px;transition:all .2s;letter-spacing:.2px;
+}
+.btn-hero-ghost:hover{border-color:rgba(255,255,255,0.3);color:#fff;background:rgba(255,255,255,0.05);}
+.hero-right{display:flex;flex-direction:column;gap:16px;}
+.hero-stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.hsc{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;padding:24px 20px;transition:border-color .3s;
+}
+.hsc:hover{border-color:rgba(28,124,53,0.4);}
+.hsc .n{font-family:var(--font-d);font-size:42px;font-weight:700;color:#fff;line-height:1;margin-bottom:4px;}
+.hsc .n span{color:var(--y);font-size:28px;}
+.hsc .l{font-size:12px;color:rgba(255,255,255,0.4);font-weight:500;letter-spacing:.3px;line-height:1.4;}
+.hsc.accent{background:rgba(28,124,53,0.12);border-color:rgba(28,124,53,0.25);}
+.hero-ticker{
+  background:rgba(240,180,41,0.08);border:1px solid rgba(240,180,41,0.15);
+  border-radius:12px;padding:20px;display:flex;align-items:center;gap:16px;
+}
+.ticker-dot{width:8px;height:8px;border-radius:50%;background:var(--y);flex-shrink:0;animation:pulse 2s infinite;}
+.ticker-text{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5;}
+.ticker-text strong{color:var(--y);font-weight:600;}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--g);padding:14px 0;overflow:hidden;border-top:1px solid var(--g2);border-bottom:1px solid var(--g2);}
+.marquee-inner{display:flex;gap:0;white-space:nowrap;animation:marquee 30s linear infinite;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:12.5px;font-weight:600;color:rgba(255,255,255,0.9);
+  letter-spacing:.5px;text-transform:uppercase;padding:0 40px;
+}
+.marquee-item .dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.4);}
+
+/* ── SECTION COMMONS ── */
+.section{padding:100px 48px;max-width:1280px;margin:0 auto;}
+.sec-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--g);margin-bottom:16px;
+}
+.sec-chip::before{content:'';display:block;width:20px;height:2px;background:var(--g);}
+.sec-title{font-family:var(--font-d);font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--bk);margin-bottom:16px;}
+.sec-title .hl{color:var(--g);}
+.sec-sub{font-size:16px;color:var(--muted);line-height:1.8;max-width:520px;}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:32px;flex-wrap:wrap;}
+.link-more{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13.5px;font-weight:600;color:var(--g);text-decoration:none;
+  border-bottom:1.5px solid transparent;transition:border-color .2s;padding-bottom:2px;white-space:nowrap;
+}
+.link-more:hover{border-color:var(--g);}
+
+/* ── BUSINESS SEGMENTS ── */
+.segments-section{background:var(--off);padding:100px 0;}
+.segments-inner{max-width:1280px;margin:0 auto;padding:0 48px;}
+.segments-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #ddd;border-radius:16px;overflow:hidden;}
+.seg{
+  padding:48px 36px;border-right:1px solid #ddd;
+  position:relative;overflow:hidden;cursor:pointer;
+  background:#fff;transition:background .3s;
+}
+.seg:last-child{border-right:none;}
+.seg:hover{background:var(--g3);}
+.seg:hover .seg-title,.seg:hover .seg-desc,.seg:hover .seg-num{color:#fff;}
+.seg:hover .seg-icon-wrap{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);}
+.seg:hover .seg-icon-wrap svg{stroke:#fff;}
+.seg:hover .seg-arrow{color:var(--y);opacity:1;}
+.seg-num{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:2px;color:var(--subtle);margin-bottom:28px;transition:color .3s;}
+.seg-icon-wrap{
+  width:52px;height:52px;border-radius:12px;
+  background:var(--g-pale);border:1px solid rgba(28,124,53,0.15);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;transition:all .3s;
+}
+.seg-icon-wrap svg{width:24px;height:24px;stroke:var(--g);stroke-width:1.8;fill:none;transition:stroke .3s;}
+.seg-title{font-family:var(--font-d);font-size:22px;font-weight:700;color:var(--bk);margin-bottom:12px;transition:color .3s;line-height:1.1;}
+.seg-desc{font-size:13px;color:var(--muted);line-height:1.7;transition:color .3s;}
+.seg-arrow{position:absolute;bottom:32px;right:28px;font-size:20px;color:var(--g);opacity:.5;transition:all .3s;}
+
+/* ── FUEL PRICES ── */
+.prices-section{background:var(--bk);padding:100px 0;}
+.prices-inner{max-width:1280px;margin:0 auto;padding:0 48px;}
+.prices-inner .sec-title{color:#fff;}
+.prices-inner .sec-sub{color:rgba(255,255,255,0.45);}
+.prices-inner .sec-chip{color:var(--y);}
+.prices-inner .sec-chip::before{background:var(--y);}
+.prices-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.price-card{
+  border-radius:14px;padding:32px 28px;
+  border:1px solid rgba(255,255,255,0.07);
+  background:rgba(255,255,255,0.03);
+  position:relative;overflow:hidden;
+  transition:border-color .3s,transform .2s;cursor:pointer;
+}
+.price-card:hover{border-color:rgba(28,124,53,0.4);transform:translateY(-4px);}
+.price-card.hot{background:rgba(28,124,53,0.12);border-color:rgba(28,124,53,0.3);}
+.price-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;}
+.price-badge{
+  font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:4px 10px;border-radius:4px;
+}
+.pb-green{background:rgba(28,124,53,0.2);color:var(--g-light);}
+.pb-yellow{background:rgba(240,180,41,0.2);color:var(--y);}
+.price-icon{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;}
+.price-icon svg{width:20px;height:20px;fill:none;stroke:rgba(255,255,255,0.5);stroke-width:1.6;}
+.price-label{font-size:11px;font-weight:600;letter-spacing:1.5px;color:rgba(255,255,255,0.35);text-transform:uppercase;margin-bottom:8px;}
+.price-name{font-family:var(--font-d);font-size:24px;font-weight:700;color:#fff;margin-bottom:4px;}
+.price-full{font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:24px;}
+.price-val{font-family:var(--font-d);font-size:44px;font-weight:800;color:#fff;line-height:1;}
+.price-val span{font-size:20px;color:rgba(255,255,255,0.4);font-family:var(--font-b);font-weight:400;}
+.price-updated{font-size:11px;color:rgba(255,255,255,0.25);margin-top:10px;}
+.price-card.hot .price-val{color:var(--y);}
+
+/* ── ABOUT ── */
+.about-section{padding:100px 0;}
+.about-inner{max-width:1280px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.about-visual{position:relative;}
+.about-img-frame{
+  width:100%;aspect-ratio:4/5;border-radius:20px;
+  background:linear-gradient(135deg,var(--g3) 0%,var(--g2) 50%,var(--g) 100%);
+  position:relative;overflow:hidden;
+}
+.about-img-inner{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 70%,rgba(240,180,41,0.15) 0%,transparent 50%),
+    repeating-linear-gradient(-30deg,transparent,transparent 40px,rgba(255,255,255,0.02) 40px,rgba(255,255,255,0.02) 41px);
+}
+.about-img-text{
+  position:absolute;bottom:32px;left:32px;right:32px;
+  background:rgba(0,0,0,0.5);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:12px;
+  padding:20px 24px;
+}
+.about-img-text h4{font-family:var(--font-d);font-size:22px;color:#fff;font-weight:700;margin-bottom:4px;}
+.about-img-text p{font-size:12.5px;color:rgba(255,255,255,0.5);}
+.about-float{
+  position:absolute;top:-20px;right:-20px;
+  background:var(--y);border-radius:12px;padding:18px 22px;
+  box-shadow:0 20px 60px rgba(240,180,41,0.3);
+}
+.about-float .fn{font-family:var(--font-d);font-size:36px;font-weight:800;color:var(--bk);line-height:1;}
+.about-float .fl{font-size:11px;font-weight:700;color:rgba(0,0,0,0.6);letter-spacing:.5px;margin-top:2px;}
+.about-text{}
+.about-text .sec-title{font-size:46px;line-height:1.05;}
+.about-text .sec-sub{margin-bottom:36px;}
+.about-pillars{display:flex;flex-direction:column;gap:0;border:1px solid #e8e8e0;border-radius:12px;overflow:hidden;margin-bottom:36px;}
+.pillar{
+  padding:20px 24px;border-bottom:1px solid #e8e8e0;
+  display:flex;align-items:center;gap:16px;
+  transition:background .2s;cursor:default;
+}
+.pillar:last-child{border-bottom:none;}
+.pillar:hover{background:var(--g-pale);}
+.pillar-icon{width:36px;height:36px;border-radius:8px;background:var(--g);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pillar-icon svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;}
+.pillar-title{font-size:14px;font-weight:600;color:var(--bk);margin-bottom:2px;}
+.pillar-desc{font-size:12.5px;color:var(--muted);}
+.btn-about{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--bk);color:#fff;
+  font-size:14px;font-weight:600;padding:14px 28px;border-radius:8px;
+  border:none;cursor:pointer;font-family:var(--font-b);text-decoration:none;
+  transition:background .2s;
+}
+.btn-about:hover{background:var(--bk3);}
+
+/* ── LOCATIONS ── */
+.locations-section{background:var(--off);padding:100px 0;}
+.locations-inner{max-width:1280px;margin:0 auto;padding:0 48px;}
+.locations-layout{display:grid;grid-template-columns:380px 1fr;gap:32px;align-items:start;}
+.loc-sidebar{}
+.loc-search{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border:1px solid #ddd;border-radius:10px;
+  padding:12px 16px;margin-bottom:16px;
+}
+.loc-search svg{width:16px;height:16px;flex-shrink:0;stroke:var(--muted);fill:none;}
+.loc-search input{border:none;outline:none;font-size:13.5px;color:var(--bk);font-family:var(--font-b);width:100%;background:transparent;}
+.loc-search input::placeholder{color:var(--subtle);}
+.loc-tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.loc-tab{
+  font-size:12px;font-weight:600;padding:6px 14px;border-radius:100px;
+  border:1px solid #ddd;background:#fff;cursor:pointer;
+  font-family:var(--font-b);color:var(--muted);transition:all .2s;
+}
+.loc-tab.active,.loc-tab:hover{background:var(--g);color:#fff;border-color:var(--g);}
+.loc-items{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow-y:auto;padding-right:4px;}
+.loc-items::-webkit-scrollbar{width:3px;}
+.loc-items::-webkit-scrollbar-thumb{background:var(--g);border-radius:3px;}
+.loc-card{
+  background:#fff;border:1.5px solid #e8e8e0;border-radius:12px;
+  padding:18px 20px;cursor:pointer;transition:all .2s;
+}
+.loc-card:hover,.loc-card.active{border-color:var(--g);background:var(--g-pale);}
+.loc-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.loc-card-name{font-size:14.5px;font-weight:600;color:var(--bk);line-height:1.2;}
+.loc-status{
+  font-size:10px;font-weight:700;letter-spacing:.5px;
+  padding:3px 9px;border-radius:100px;flex-shrink:0;
+}
+.ls-open{background:#dcfce7;color:#166534;}
+.ls-hrs{background:#fef9c3;color:#854d0e;}
+.loc-card-addr{font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.5;}
+.loc-card-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.loc-tag{
+  font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:4px;
+  background:var(--off);color:var(--muted);
+}
+/* MAP PANEL */
+.map-panel{
+  border-radius:16px;overflow:hidden;
+  border:1px solid #ddd;background:#1a2421;
+  position:sticky;top:90px;min-height:540px;
+}
+.map-topbar{
+  background:rgba(0,0,0,0.6);padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.map-topbar-label{font-size:12px;font-weight:600;color:rgba(255,255,255,0.5);letter-spacing:.5px;text-transform:uppercase;}
+.map-topbar-count{
+  background:var(--g);color:#fff;
+  font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px;
+}
+.map-svg-wrap{position:relative;min-height:400px;}
+.map-svg-wrap svg{width:100%;height:100%;display:block;}
+.map-detail{
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:18px 22px;display:flex;gap:16px;align-items:center;
+}
+.md-icon{
+  width:42px;height:42px;border-radius:10px;background:var(--g);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.md-icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;}
+.md-info{flex:1;}
+.md-name{font-size:14.5px;font-weight:600;color:#fff;margin-bottom:3px;}
+.md-sub{font-size:12px;color:rgba(255,255,255,0.45);}
+.md-btn{
+  background:var(--y);color:var(--bk);
+  font-size:12px;font-weight:700;padding:9px 18px;
+  border-radius:8px;border:none;cursor:pointer;font-family:var(--font-b);
+  transition:background .2s;white-space:nowrap;
+}
+.md-btn:hover{background:var(--y2);}
+
+/* ── NEWS/UPDATES ── */
+.news-section{padding:100px 0;}
+.news-inner{max-width:1280px;margin:0 auto;padding:0 48px;}
+.news-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;}
+.news-card{
+  border-radius:14px;overflow:hidden;border:1px solid #e8e8e0;
+  background:#fff;cursor:pointer;transition:transform .25s,box-shadow .25s;
+}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.08);}
+.news-img{
+  aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg, var(--g3), var(--g));
+  position:relative;
+}
+.news-img-inner{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(-45deg,transparent,transparent 20px,rgba(255,255,255,0.03) 20px,rgba(255,255,255,0.03) 21px);
+  display:flex;align-items:center;justify-content:center;
+}
+.news-img-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;}
+.news-img-icon svg{width:24px;height:24px;fill:none;stroke:rgba(255,255,255,0.6);stroke-width:1.5;}
+.news-card.featured .news-img{aspect-ratio:3/2;}
+.news-body{padding:24px;}
+.news-cat{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g);margin-bottom:10px;}
+.news-title{font-family:var(--font-d);font-size:18px;font-weight:700;color:var(--bk);line-height:1.25;margin-bottom:10px;}
+.news-card.featured .news-title{font-size:24px;}
+.news-excerpt{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.news-meta{font-size:11.5px;color:var(--subtle);}
+
+/* ── CSR BAND ── */
+.csr-band{background:var(--g);padding:80px 0;}
+.csr-inner{max-width:1280px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.csr-text .sec-chip{color:rgba(255,255,255,0.7);}
+.csr-text .sec-chip::before{background:rgba(255,255,255,0.5);}
+.csr-text .sec-title{color:#fff;}
+.csr-text .sec-sub{color:rgba(255,255,255,0.65);margin-bottom:32px;}
+.btn-csr{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#fff;color:var(--g);
+  font-size:14px;font-weight:700;padding:13px 28px;border-radius:8px;
+  border:none;cursor:pointer;font-family:var(--font-b);text-decoration:none;
+  transition:all .2s;
+}
+.btn-csr:hover{background:var(--g-pale);}
+.csr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.csr-item{
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+  border-radius:12px;padding:24px 20px;
+}
+.csr-item-num{font-family:var(--font-d);font-size:40px;font-weight:800;color:var(--y);line-height:1;margin-bottom:4px;}
+.csr-item-lbl{font-size:12.5px;color:rgba(255,255,255,0.65);font-weight:500;}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--bk);padding:100px 0;}
+.contact-inner{max-width:1280px;margin:0 auto;padding:0 48px;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.contact-left .sec-title{color:#fff;font-size:46px;}
+.contact-left .sec-sub{color:rgba(255,255,255,0.4);margin-bottom:48px;}
+.contact-info{display:flex;flex-direction:column;gap:20px;}
+.ci-item{display:flex;align-items:flex-start;gap:16px;}
+.ci-icon{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-icon svg{width:19px;height:19px;fill:none;stroke:var(--g-light);stroke-width:1.8;}
+.ci-label{font-size:11px;font-weight:600;letter-spacing:.5px;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:4px;}
+.ci-value{font-size:14.5px;color:rgba(255,255,255,0.75);font-weight:500;}
+.contact-form{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:40px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:12px;font-weight:600;color:rgba(255,255,255,0.4);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;display:block;}
+.form-input,.form-select,.form-textarea{
+  width:100%;background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);border-radius:8px;
+  padding:13px 16px;font-size:14px;color:#fff;font-family:var(--font-b);
+  outline:none;transition:border-color .2s;
+}
+.form-textarea{resize:vertical;min-height:110px;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--g-light);}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,0.2);}
+.form-select{color:rgba(255,255,255,0.6);cursor:pointer;}
+.form-select option{background:var(--bk2);color:#fff;}
+.btn-submit{
+  width:100%;background:var(--g);color:#fff;
+  font-size:14.5px;font-weight:700;padding:15px 28px;border-radius:8px;
+  border:none;cursor:pointer;font-family:var(--font-b);letter-spacing:.3px;
+  transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-submit:hover{background:var(--g-light);}
+
+/* ── FOOTER ── */
+footer{background:#070707;border-top:1px solid rgba(255,255,255,0.05);}
+.footer-top{max-width:1280px;margin:0 auto;padding:64px 48px 48px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;}
+.footer-brand{}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:20px;text-decoration:none;}
+.footer-logo-mark{width:38px;height:38px;border-radius:8px;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:19px;font-weight:800;color:#fff;letter-spacing:-1px;}
+.footer-logo-text{font-family:var(--font-d);font-size:21px;font-weight:700;color:#fff;letter-spacing:.5px;}
+.footer-logo-text span{color:var(--y);}
+.footer-tagline{font-size:13.5px;color:rgba(255,255,255,0.35);line-height:1.7;margin-bottom:28px;max-width:260px;}
+.footer-social{display:flex;gap:10px;}
+.fsoc{
+  width:36px;height:36px;border-radius:8px;
+  border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:all .2s;background:transparent;
+}
+.fsoc:hover{background:var(--g);border-color:var(--g);}
+.fsoc svg{width:16px;height:16px;fill:rgba(255,255,255,0.5);transition:fill .2s;}
+.fsoc:hover svg{fill:#fff;}
+.footer-col h5{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:20px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li a{font-size:13.5px;color:rgba(255,255,255,0.45);text-decoration:none;transition:color .2s;}
+.footer-col ul li a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding:20px 48px;max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.2);}
+.footer-legal{display:flex;gap:24px;}
+.footer-legal a{font-size:12px;color:rgba(255,255,255,0.2);text-decoration:none;transition:color .2s;}
+.footer-legal a:hover{color:rgba(255,255,255,0.5);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr;gap:48px;padding:60px 32px;}
+  .hero h1{font-size:56px;}
+  .segments-grid{grid-template-columns:1fr 1fr;}
+  .seg{border-bottom:1px solid #ddd;}
+  .prices-grid{grid-template-columns:1fr 1fr;}
+  .about-inner{grid-template-columns:1fr;gap:48px;padding:0 32px;}
+  .about-visual{max-width:480px;}
+  .locations-layout{grid-template-columns:1fr;}
+  .news-grid{grid-template-columns:1fr;}
+  .csr-inner{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px;}
+  nav{padding:0 24px;}
+  .section{padding:72px 32px;}
+}
+@media(max-width:640px){
+  nav .nav-center{display:none;}
+  .hero h1{font-size:42px;}
+  .hero-stat-cards{grid-template-columns:1fr 1fr;}
+  .segments-grid{grid-template-columns:1fr;}
+  .prices-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;gap:32px;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .sec-title{font-size:38px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVIGATION ══ -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">AF</div>
+    <span class="nav-logo-text">APEX<span>FUEL</span></span>
+  </a>
+  <div class="nav-center">
+    <a href="#segments">Our Business</a>
+    <a href="#prices">Fuel Prices</a>
+    <a href="#locations">Locations</a>
+    <a href="#news">News</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="tel:+2348001234567" class="nav-tel">0800 APEX FUEL</a>
+    <button class="nav-cta">Rewards Card</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-bg-geo"></div>
+  <div class="hero-lines">
+    <svg width="700" height="700" viewBox="0 0 700 700" fill="none">
+      <circle cx="350" cy="350" r="300" stroke="white" stroke-width="1"/>
+      <circle cx="350" cy="350" r="220" stroke="white" stroke-width="1"/>
+      <circle cx="350" cy="350" r="140" stroke="white" stroke-width="1"/>
+      <line x1="50" y1="350" x2="650" y2="350" stroke="white" stroke-width="1"/>
+      <line x1="350" y1="50" x2="350" y2="650" stroke="white" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Nigeria's Integrated Energy Company</div>
+      <h1>
+        POWERING<br>
+        <span class="line2">NIGERIA'S</span><br>
+        <span class="line3">FUTURE</span>
+      </h1>
+      <p class="hero-desc">From retail stations to bulk storage, logistics and LPG — ApexFuel delivers reliable energy solutions that keep Nigeria moving, every single day.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary">
+          Find a Station
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn-hero-ghost">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.5l4 2.5-4 2.5V5.5z" fill="currentColor"/></svg>
+          Our Story
+        </button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat-cards">
+        <div class="hsc accent">
+          <div class="n">200<span>+</span></div>
+          <div class="l">Retail Stations<br>Across Nigeria</div>
+        </div>
+        <div class="hsc">
+          <div class="n">150<span>M</span></div>
+          <div class="l">Litres Tank Farm<br>Combined Capacity</div>
+        </div>
+        <div class="hsc">
+          <div class="n">300<span>+</span></div>
+          <div class="l">Tank Truck<br>Fleet Size</div>
+        </div>
+        <div class="hsc">
+          <div class="n">27<span>+</span></div>
+          <div class="l">Years of Trusted<br>Energy Service</div>
+        </div>
+      </div>
+      <div class="hero-ticker">
+        <div class="ticker-dot"></div>
+        <div class="ticker-text">
+          <strong>Live Update:</strong> All stations operational. PMS supply stable nationwide. LPG available at select locations — <strong>check prices below ↓</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">Premium Motor Spirit <span class="dot"></span></span>
+    <span class="marquee-item">Automotive Gas Oil <span class="dot"></span></span>
+    <span class="marquee-item">Liquefied Petroleum Gas <span class="dot"></span></span>
+    <span class="marquee-item">Aviation Turbine Kerosene <span class="dot"></span></span>
+    <span class="marquee-item">Bulk Storage Solutions <span class="dot"></span></span>
+    <span class="marquee-item">Haulage & Distribution <span class="dot"></span></span>
+    <span class="marquee-item">Lubrication Products <span class="dot"></span></span>
+    <span class="marquee-item">24/7 Station Operations <span class="dot"></span></span>
+    <span class="marquee-item">Premium Motor Spirit <span class="dot"></span></span>
+    <span class="marquee-item">Automotive Gas Oil <span class="dot"></span></span>
+    <span class="marquee-item">Liquefied Petroleum Gas <span class="dot"></span></span>
+    <span class="marquee-item">Aviation Turbine Kerosene <span class="dot"></span></span>
+    <span class="marquee-item">Bulk Storage Solutions <span class="dot"></span></span>
+    <span class="marquee-item">Haulage & Distribution <span class="dot"></span></span>
+    <span class="marquee-item">Lubrication Products <span class="dot"></span></span>
+    <span class="marquee-item">24/7 Station Operations <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- ══ BUSINESS SEGMENTS ══ -->
+<section class="segments-section" id="segments">
+  <div class="segments-inner">
+    <div class="sec-head">
+      <div>
+        <div class="sec-chip">Our Business</div>
+        <div class="sec-title">Integrated <span class="hl">Downstream</span><br>Operations</div>
+      </div>
+      <p class="sec-sub">A fully integrated energy company spanning the entire downstream value chain — from storage depots to your nearest filling station.</p>
+    </div>
+    <div class="segments-grid">
+      <div class="seg">
+        <div class="seg-num">01</div>
+        <div class="seg-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <div class="seg-title">Retail Sales</div>
+        <div class="seg-desc">Over 200 strategically located service stations across Lagos, Abuja, PH, Kaduna, Calabar, and beyond.</div>
+        <div class="seg-arrow">→</div>
+      </div>
+      <div class="seg">
+        <div class="seg-num">02</div>
+        <div class="seg-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="seg-title">Logistics & Haulage</div>
+        <div class="seg-desc">A fleet of 300+ tank trucks for efficient, nationwide petroleum product delivery to all customer locations.</div>
+        <div class="seg-arrow">→</div>
+      </div>
+      <div class="seg">
+        <div class="seg-num">03</div>
+        <div class="seg-icon-wrap">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <div class="seg-title">Bulk Storage</div>
+        <div class="seg-desc">Ultra-modern tank farms with 150M litre combined capacity in Oghara, Calabar, and Ijegun Lagos.</div>
+        <div class="seg-arrow">→</div>
+      </div>
+      <div class="seg">
+        <div class="seg-num">04</div>
+        <div class="seg-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <div class="seg-title">LPG Solutions</div>
+        <div class="seg-desc">Leading Nigeria's clean cooking fuel drive — 8,000MT storage capacity and 40-truck distribution network.</div>
+        <div class="seg-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FUEL PRICES ══ -->
+<section class="prices-section" id="prices">
+  <div class="prices-inner">
+    <div class="sec-head">
+      <div>
+        <div class="sec-chip">Live Pricing</div>
+        <div class="sec-title" style="color:#fff;">Today's <span style="color:var(--y);">Fuel Prices</span></div>
+      </div>
+      <p class="sec-sub">Prices updated daily. All grades available at certified ApexFuel stations near you.</p>
+    </div>
+    <div class="prices-grid">
+      <div class="price-card">
+        <div class="price-card-top">
+          <span class="price-badge pb-green">Available</span>
+          <div class="price-icon"><svg viewBox="0 0 24 24"><path d="M5 22V12a7 7 0 0114 0v10"/><path d="M9 22v-4h6v4"/></svg></div>
+        </div>
+        <div class="price-label">PMS</div>
+        <div class="price-name">Petrol</div>
+        <div class="price-full">Premium Motor Spirit</div>
+        <div class="price-val">₦935<span>/litre</span></div>
+        <div class="price-updated">Updated: Today, 7:00 AM</div>
+      </div>
+      <div class="price-card hot">
+        <div class="price-card-top">
+          <span class="price-badge pb-yellow">Best Seller</span>
+          <div class="price-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+        </div>
+        <div class="price-label">AGO</div>
+        <div class="price-name">Diesel</div>
+        <div class="price-full">Automotive Gas Oil</div>
+        <div class="price-val">₦1,170<span>/litre</span></div>
+        <div class="price-updated">Updated: Today, 7:00 AM</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <span class="price-badge pb-green">Available</span>
+          <div class="price-icon"><svg viewBox="0 0 24 24"><path d="M1 22s4-2 7-2 5 2 9 2 7-2 7-2V2s-4 2-7 2-5-2-9-2-7 2-7 2z"/></svg></div>
+        </div>
+        <div class="price-label">DPK</div>
+        <div class="price-name">Kerosene</div>
+        <div class="price-full">Dual Purpose Kerosene</div>
+        <div class="price-val">₦800<span>/litre</span></div>
+        <div class="price-updated">Updated: Today, 7:00 AM</div>
+      </div>
+      <div class="price-card">
+        <div class="price-card-top">
+          <span class="price-badge pb-green">Select Stations</span>
+          <div class="price-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        </div>
+        <div class="price-label">LPG</div>
+        <div class="price-name">Cooking Gas</div>
+        <div class="price-full">Liquefied Petroleum Gas</div>
+        <div class="price-val">₦1,440<span>/kg</span></div>
+        <div class="price-updated">Updated: Today, 7:00 AM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-float">
+        <div class="fn">1997</div>
+        <div class="fl">Est. in Nigeria</div>
+      </div>
+      <div class="about-img-frame">
+        <div class="about-img-inner"></div>
+        <div class="about-img-text">
+          <h4>Integrated Energy Leadership</h4>
+          <p>Spanning storage, logistics, retail & LPG nationwide</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="sec-chip">Who We Are</div>
+      <div class="sec-title">Nigeria's Most <span class="hl">Trusted</span><br>Energy Partner</div>
+      <p class="sec-sub">ApexFuel is an indigenous integrated downstream oil and gas company committed to delivering energy solutions that power the growth and development of Nigeria. Since 1997, we have built an unmatched presence across the value chain.</p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg></div>
+          <div>
+            <div class="pillar-title">Operational Excellence</div>
+            <div class="pillar-desc">World-class infrastructure and processes delivering consistent, reliable energy supply.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div>
+            <div class="pillar-title">Uncompromising Quality</div>
+            <div class="pillar-desc">Every product tested and certified before reaching your vehicle or home.</div>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+          <div>
+            <div class="pillar-title">National Coverage</div>
+            <div class="pillar-desc">Strategically placed stations in every major city and commercial hub in Nigeria.</div>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="btn-about">
+        Learn Our Full Story
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOCATIONS ══ -->
+<section class="locations-section" id="locations">
+  <div class="locations-inner">
+    <div class="sec-head">
+      <div>
+        <div class="sec-chip">Station Finder</div>
+        <div class="sec-title">Find Us <span class="hl">Near You</span></div>
+      </div>
+      <a href="#" class="link-more">View all 200+ stations →</a>
+    </div>
+    <div class="locations-layout">
+      <div class="loc-sidebar">
+        <div class="loc-search">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search city or address…"/>
+        </div>
+        <div class="loc-tabs">
+          <button class="loc-tab active">All Locations</button>
+          <button class="loc-tab">Lagos</button>
+          <button class="loc-tab">Abuja</button>
+          <button class="loc-tab">South-South</button>
+        </div>
+        <div class="loc-items" id="locItems">
+          <div class="loc-card active" onclick="selectLoc(this,0)">
+            <div class="loc-card-top">
+              <div class="loc-card-name">Victoria Island, Lagos</div>
+              <span class="loc-status ls-open">Open 24/7</span>
+            </div>
+            <div class="loc-card-addr">Plot 12, Adeola Odeku Street, Victoria Island, Lagos State</div>
+            <div class="loc-card-tags">
+              <span class="loc-tag">PMS</span><span class="loc-tag">AGO</span><span class="loc-tag">LPG</span><span class="loc-tag">Shop</span>
+            </div>
+          </div>
+          <div class="loc-card" onclick="selectLoc(this,1)">
+            <div class="loc-card-top">
+              <div class="loc-card-name">Ikeja, Lagos</div>
+              <span class="loc-status ls-open">Open 24/7</span>
+            </div>
+            <div class="loc-card-addr">45 Obafemi Awolowo Way, Ikeja GRA, Lagos State</div>
+            <div class="loc-card-tags">
+              <span class="loc-tag">PMS</span><span class="loc-tag">AGO</span><span class="loc-tag">DPK</span>
+            </div>
+          </div>
+          <div class="loc-card" onclick="selectLoc(this,2)">
+            <div class="loc-card-top">
+              <div class="loc-card-name">Lekki Phase 1, Lagos</div>
+              <span class="loc-status ls-open">Open 24/7</span>
+            </div>
+            <div class="loc-card-addr">Admiralty Way, Lekki Phase 1, Lagos State</div>
+            <div class="loc-card-tags">
+              <span class="loc-tag">PMS</span><span class="loc-tag">AGO</span><span class="loc-tag">LPG</span>
+            </div>
+          </div>
+          <div class="loc-card" onclick="selectLoc(this,3)">
+            <div class="loc-card-top">
+              <div class="loc-card-name">Central Business District, Abuja</div>
+              <span class="loc-status ls-hrs">6AM – 12AM</span>
+            </div>
+            <div class="loc-card-addr">Herbert Macaulay Way, CBD, Abuja, FCT</div>
+            <div class="loc-card-tags">
+              <span class="loc-tag">PMS</span><span class="loc-tag">AGO</span>
+            </div>
+          </div>
+          <div class="loc-card" onclick="selectLoc(this,4)">
+            <div class="loc-card-top">
+              <div class="loc-card-name">Wuse 2, Abuja</div>
+              <span class="loc-status ls-open">Open 24/7</span>
+            </div>
+            <div class="loc-card-addr">Aminu Kano Crescent, Wuse 2, Abuja FCT</div>
+            <div class="loc-card-tags">
+              <span class="loc-tag">PMS</span><span class="loc-tag">AGO</span><span class="loc-tag">Shop</span>
+            </div>
+          </div>
+          <div class="loc-card" onclick="selectLoc(this,5)">
+            <div class="loc-card-top">
+              <div class="loc-card-name">Old GRA, Port Harcourt</div>
+              <span class="loc-status ls-open">Open 24/7</span>
+            </div>
+            <div class="loc-card-addr">5 Forces Avenue, Old GRA, Port Harcourt, Rivers State</div>
+            <div class="loc-card-tags">
+              <span class="loc-tag">PMS</span><span class="loc-tag">AGO</span><span class="loc-tag">LPG</span><span class="loc-tag">DPK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-panel">
+        <div class="map-topbar">
+          <span class="map-topbar-label">Station Network Map</span>
+          <span class="map-topbar-count">200+ Stations</span>
+        </div>
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 660 440" xmlns="http://www.w3.org/2000/svg" style="min-height:360px;">
+            <rect width="660" height="440" fill="#16201c"/>
+            <!-- Grid -->
+            <g stroke="#1e2e26" stroke-width="1">
+              <line x1="0" y1="55" x2="660" y2="55"/><line x1="0" y1="110" x2="660" y2="110"/>
+              <line x1="0" y1="165" x2="660" y2="165"/><line x1="0" y1="220" x2="660" y2="220"/>
+              <line x1="0" y1="275" x2="660" y2="275"/><line x1="0" y1="330" x2="660" y2="330"/>
+              <line x1="0" y1="385" x2="660" y2="385"/>
+              <line x1="66" y1="0" x2="66" y2="440"/><line x1="132" y1="0" x2="132" y2="440"/>
+              <line x1="198" y1="0" x2="198" y2="440"/><line x1="264" y1="0" x2="264" y2="440"/>
+              <line x1="330" y1="0" x2="330" y2="440"/><line x1="396" y1="0" x2="396" y2="440"/>
+              <line x1="462" y1="0" x2="462" y2="440"/><line x1="528" y1="0" x2="528" y2="440"/>
+              <line x1="594" y1="0" x2="594" y2="440"/>
+            </g>
+            <!-- Roads -->
+            <g stroke="#243b2e" stroke-width="6" stroke-linecap="round">
+              <line x1="0" y1="220" x2="660" y2="220"/>
+              <line x1="330" y1="0" x2="330" y2="440"/>
+              <line x1="0" y1="90" x2="480" y2="360"/>
+              <line x1="180" y1="0" x2="540" y2="440"/>
+            </g>
+            <!-- Secondary roads -->
+            <g stroke="#1d3028" stroke-width="3">
+              <line x1="0" y1="310" x2="660" y2="310"/>
+              <line x1="160" y1="0" x2="160" y2="440"/>
+              <line x1="500" y1="0" x2="500" y2="440"/>
+            </g>
+            <!-- Station clusters -->
+            <g opacity="0.25">
+              <circle cx="430" cy="300" r="50" fill="#1c7c35"/>
+              <circle cx="230" cy="150" r="35" fill="#1c7c35"/>
+              <circle cx="540" cy="340" r="30" fill="#1c7c35"/>
+              <circle cx="120" cy="200" r="28" fill="#1c7c35"/>
+              <circle cx="370" cy="380" r="32" fill="#1c7c35"/>
+            </g>
+            <!-- PINS -->
+            <!-- VI Lagos active -->
+            <circle cx="430" cy="300" r="16" fill="#0d4020" stroke="#f0b429" stroke-width="2.5" class="mpin" data-i="0"/>
+            <circle cx="430" cy="300" r="7" fill="#f0b429"/>
+            <!-- Ikeja -->
+            <circle cx="340" cy="240" r="12" fill="#14602a" stroke="#2db54a" stroke-width="2" class="mpin" data-i="1"/>
+            <circle cx="340" cy="240" r="5" fill="#2db54a"/>
+            <!-- Lekki -->
+            <circle cx="510" cy="310" r="12" fill="#14602a" stroke="#2db54a" stroke-width="2" class="mpin" data-i="2"/>
+            <circle cx="510" cy="310" r="5" fill="#2db54a"/>
+            <!-- Abuja CBD -->
+            <circle cx="160" cy="190" r="12" fill="#14602a" stroke="#2db54a" stroke-width="2" class="mpin" data-i="3"/>
+            <circle cx="160" cy="190" r="5" fill="#2db54a"/>
+            <!-- Wuse -->
+            <circle cx="200" cy="150" r="12" fill="#14602a" stroke="#2db54a" stroke-width="2" class="mpin" data-i="4"/>
+            <circle cx="200" cy="150" r="5" fill="#2db54a"/>
+            <!-- PH -->
+            <circle cx="380" cy="370" r="12" fill="#14602a" stroke="#2db54a" stroke-width="2" class="mpin" data-i="5"/>
+            <circle cx="380" cy="370" r="5" fill="#2db54a"/>
+            <!-- Decorative small pins -->
+            <circle cx="90" cy="130" r="6" fill="#14602a" stroke="#2db54a" stroke-width="1.5"/>
+            <circle cx="580" cy="190" r="6" fill="#14602a" stroke="#2db54a" stroke-width="1.5"/>
+            <circle cx="280" cy="350" r="6" fill="#14602a" stroke="#2db54a" stroke-width="1.5"/>
+            <circle cx="470" cy="140" r="6" fill="#14602a" stroke="#2db54a" stroke-width="1.5"/>
+            <circle cx="600" cy="380" r="6" fill="#14602a" stroke="#2db54a" stroke-width="1.5"/>
+            <circle cx="50" cy="300" r="6" fill="#14602a" stroke="#2db54a" stroke-width="1.5"/>
+            <!-- Legend -->
+            <rect x="14" y="390" width="10" height="10" rx="3" fill="#f0b429"/>
+            <text x="30" y="399" font-size="9" fill="rgba(255,255,255,0.35)" font-family="sans-serif">Selected Station</text>
+            <circle cx="145" cy="395" r="5" fill="#2db54a"/>
+            <text x="155" y="399" font-size="9" fill="rgba(255,255,255,0.35)" font-family="sans-serif">ApexFuel Station</text>
+          </svg>
+        </div>
+        <div class="map-detail">
+          <div class="md-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="md-info">
+            <div class="md-name" id="mdName">Victoria Island, Lagos</div>
+            <div class="md-sub" id="mdSub">Open 24/7 · PMS, AGO, LPG, Shop available</div>
+          </div>
+          <button class="md-btn">Get Directions</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWS ══ -->
+<section class="news-section" id="news">
+  <div class="news-inner">
+    <div class="sec-head">
+      <div>
+        <div class="sec-chip">Latest Updates</div>
+        <div class="sec-title">News & <span class="hl">Insights</span></div>
+      </div>
+      <a href="#" class="link-more">View all news →</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card featured">
+        <div class="news-img">
+          <div class="news-img-inner">
+            <div class="news-img-icon">
+              <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="news-body">
+          <div class="news-cat">Company News</div>
+          <div class="news-title">ApexFuel Expands LPG Network to 15 New States, Reinforcing National Energy Access</div>
+          <div class="news-excerpt">Our strategic LPG expansion programme reaches underserved communities across the North, South-East, and South-South regions, bringing clean cooking energy to millions of Nigerians.</div>
+          <div class="news-meta">March 12, 2026 &nbsp;·&nbsp; 4 min read</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">
+          <div class="news-img-inner">
+            <div class="news-img-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="news-body">
+          <div class="news-cat">Operations</div>
+          <div class="news-title">New 50M Litre Tank Farm Commissioned in Ijegun, Lagos</div>
+          <div class="news-excerpt">Boosting national petroleum product storage capacity to meet growing Nigerian demand.</div>
+          <div class="news-meta">Feb 28, 2026 &nbsp;·&nbsp; 3 min read</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img">
+          <div class="news-img-inner">
+            <div class="news-img-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="news-body">
+          <div class="news-cat">Sustainability</div>
+          <div class="news-title">ApexFuel Launches Green Station Initiative Across 50 Locations</div>
+          <div class="news-excerpt">Solar-powered canopies and EV charging pilots mark our commitment to a sustainable energy future.</div>
+          <div class="news-meta">Feb 10, 2026 &nbsp;·&nbsp; 2 min read</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CSR BAND ══ -->
+<div class="csr-band">
+  <div class="csr-inner">
+    <div class="csr-text">
+      <div class="sec-chip">Community Impact</div>
+      <div class="sec-title">Powering Communities,<br>Not Just Vehicles</div>
+      <p class="sec-sub">We believe energy access is a right. Through our CSR programmes, ApexFuel invests in education, healthcare, and community infrastructure across Nigeria.</p>
+      <a href="#" class="btn-csr">Our Impact Report →</a>
+    </div>
+    <div class="csr-grid">
+      <div class="csr-item">
+        <div class="csr-item-num">₦2B+</div>
+        <div class="csr-item-lbl">Community Investment Since 2010</div>
+      </div>
+      <div class="csr-item">
+        <div class="csr-item-num">15K+</div>
+        <div class="csr-item-lbl">Scholarships Awarded Nationwide</div>
+      </div>
+      <div class="csr-item">
+        <div class="csr-item-num">80+</div>
+        <div class="csr-item-lbl">Community Health Outreaches Held</div>
+      </div>
+      <div class="csr-item">
+        <div class="csr-item-num">120+</div>
+        <div class="csr-item-lbl">Direct Employees Across Nigeria</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="sec-chip" style="color:var(--g-light);">
+          <span style="display:block;width:20px;height:2px;background:var(--g-light);"></span>
+          Get In Touch
+        </div>
+        <div class="sec-title" style="color:#fff;margin-top:16px;">Let's Talk<br><span style="color:var(--y);">Energy</span></div>
+        <p class="sec-sub" style="margin-bottom:48px;">Whether you're a business seeking bulk supply, a station owner, or a customer with questions — our team is here to help.</p>
+        <div class="contact-info">
+          <div class="ci-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div>
+              <div class="ci-label">Hotline</div>
+              <div class="ci-value">0800 APEX FUEL (0800 2739 3835)</div>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-value">info@apexfuel.com.ng</div>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div>
+              <div class="ci-label">Head Office</div>
+              <div class="ci-value">Plot 8, Block 116, Akiogun Street,<br>Lekki, Lagos State, Nigeria</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div>
+            <label class="form-label">First Name</label>
+            <input class="form-input" type="text" placeholder="Emeka"/>
+          </div>
+          <div>
+            <label class="form-label">Last Name</label>
+            <input class="form-input" type="text" placeholder="Okafor"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="emeka@company.ng"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Enquiry Type</label>
+          <select class="form-select">
+            <option value="">Select a category…</option>
+            <option>Bulk Fuel Supply</option>
+            <option>Station Partnership</option>
+            <option>Rewards / Loyalty Card</option>
+            <option>Complaint / Feedback</option>
+            <option>Media / Press</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us how we can help…"></textarea>
+        </div>
+        <button class="btn-submit">
+          Send Message
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 2L2 8l4 2 2 4 6-12z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <div class="footer-logo-mark">AF</div>
+        <span class="footer-logo-text">APEX<span>FUEL</span></span>
+      </a>
+      <p class="footer-tagline">An indigenous integrated downstream oil and gas company powering Nigeria's growth since 1997.</p>
+      <div class="footer-social">
+        <button class="fsoc" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </button>
+        <button class="fsoc" title="Twitter/X">
+          <svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+        </button>
+        <button class="fsoc" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </button>
+        <button class="fsoc" title="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Our Business</h5>
+      <ul>
+        <li><a href="#">Retail Stations</a></li>
+        <li><a href="#">Bulk Storage</a></li>
+        <li><a href="#">Logistics & Haulage</a></li>
+        <li><a href="#">LPG Solutions</a></li>
+        <li><a href="#">Lubricants</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Leadership</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Investor Relations</a></li>
+        <li><a href="#">Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <ul>
+        <li><a href="#">Find a Station</a></li>
+        <li><a href="#">Rewards Card</a></li>
+        <li><a href="#">Fuel Prices</a></li>
+        <li><a href="#">Report a Complaint</a></li>
+        <li><a href="#">Media Centre</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 ApexFuel Nigeria Limited. RC No. 000000. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll behavior
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Location selector
+const locData=[
+  {name:'Victoria Island, Lagos',sub:'Open 24/7 · PMS, AGO, LPG & Shop available'},
+  {name:'Ikeja GRA, Lagos',sub:'Open 24/7 · PMS, AGO, DPK available'},
+  {name:'Lekki Phase 1, Lagos',sub:'Open 24/7 · PMS, AGO, LPG available'},
+  {name:'Central Business District, Abuja',sub:'6AM–12AM · PMS & AGO available'},
+  {name:'Wuse 2, Abuja',sub:'Open 24/7 · PMS, AGO & Shop available'},
+  {name:'Old GRA, Port Harcourt',sub:'Open 24/7 · Full product range available'},
+];
+
+function selectLoc(el,idx){
+  document.querySelectorAll('.loc-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('mdName').textContent=locData[idx].name;
+  document.getElementById('mdSub').textContent=locData[idx].sub;
+  document.querySelectorAll('.mpin').forEach(p=>{
+    const isActive=parseInt(p.getAttribute('data-i'))===idx;
+    p.setAttribute('stroke',isActive?'#f0b429':'#2db54a');
+    p.setAttribute('r',isActive?'16':'12');
+    p.setAttribute('stroke-width',isActive?'2.5':'2');
+  });
+}
+
+// Tab filter (visual only)
+document.querySelectorAll('.loc-tab').forEach(tab=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.loc-tab').forEach(t=>t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
